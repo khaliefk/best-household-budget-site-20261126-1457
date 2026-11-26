@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Monthly Pot — Harper Household Budget</title>
+<meta name="description" content="The Monthly Pot: the Harper household's budget for November 2026 — money in, money out, monthly plans, savings targets, and the month in review.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="side">
+    <p class="side-brand"><span class="side-pot" aria-hidden="true">◉</span> The Monthly Pot</p>
+    <p class="side-sub">the Harper household budget</p>
+    <nav class="side-nav" aria-label="Sections">
+      <button type="button" data-panel="overview" class="on">Overview</button>
+      <button type="button" data-panel="money">Money in &amp; out</button>
+      <button type="button" data-panel="plans">Plans</button>
+      <button type="button" data-panel="targets">Targets</button>
+      <button type="button" data-panel="review">Month in review</button>
+    </nav>
+    <p class="side-month" id="sideMonth"></p>
+    <p class="side-note">Every figure lives in this browser. Nothing is sent anywhere.</p>
+  </aside>
+
+  <main class="content">
+    <section id="panel-overview" class="pane" aria-label="Overview">
+      <h1 id="overTitle"></h1>
+      <p class="intro">One screen for the month: what came in, what went out, and what is left before December.</p>
+      <div class="stats" id="statRow"></div>
+      <div class="duo">
+        <div class="tile">
+          <h2>Spending by week</h2>
+          <canvas id="weekCanvas" width="560" height="220"></canvas>
+          <p class="hint">Week 2 jumps because the rent lands on the 14th. The other weeks are the ordinary running of the house.</p>
+        </div>
+        <div class="tile">
+          <h2>Where it went</h2>
+          <div class="ringbox">
+            <canvas id="ringCanvas" width="220" height="220"></canvas>
+            <ul class="key" id="ringKey"></ul>
+          </div>
+        </div>
+      </div>
+      <div class="tile">
+        <h2>Watch out for</h2>
+        <div id="warnList"></div>
+        <p class="hint">The full plan lives on the <button type="button" class="linkbtn" data-goto="plans">Plans</button> page.</p>
+      </div>
+      <div class="tile">
+        <h2>Latest spending</h2>
+        <table class="grid">
+          <thead><tr><th>Date</th><th>What</th><th>Group</th><th class="r">Amount</th><th></th></tr></thead>
+          <tbody id="recentBody"></tbody>
+        </table>
+        <p class="hint"><button type="button" class="linkbtn" data-goto="money">See every transaction</button></p>
+      </div>
+      <div class="tile notes">
+        <h2>Three things worth knowing</h2>
+        <ul id="noteList"></ul>
+      </div>
+      <p class="hint">The Monthly Pot keeps the Harper budget in one place. Figures stay in your browser; nothing leaves this device.</p>
+    </section>
+
+    <section id="panel-money" class="pane" hidden aria-label="Money in and out">
+      <h1>Money in &amp; out</h1>
+      <p class="intro">Every pound in and out this month, newest first. Add one with the form, or delete a mistake with the ×.</p>
+      <div class="tile">
+        <h2>Add a transaction</h2>
+        <form id="addForm" class="fields">
+          <label>Type
+            <select id="addKind"><option value="out">Spending</option><option value="in">Income</option></select>
+          </label>
+          <label>Date <input id="addDate" type="date" value="2026-11-26" required></label>
+          <label>What for <input id="addWhat" type="text" placeholder="e.g. Tesco weekly shop" required maxlength="80"></label>
+          <label>Group
+            <select id="addCat"></select>
+          </label>
+          <label>Amount (£) <input id="addAmt" type="number" min="0.01" step="0.01" placeholder="0.00" required></label>
+          <button class="btn" type="submit">Add it</button>
+        </form>
+        <p class="msg" id="addMsg" aria-live="polite"></p>
+      </div>
+      <div class="tile">
+        <h2 id="allHeading"></h2>
+        <table class="grid">
+          <thead><tr><th>Date</th><th>What</th><th>Group</th><th class="r">Amount</th><th></th></tr></thead>
+          <tbody id="allBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="panel-plans" class="pane" hidden aria-label="Monthly plans">
+      <h1>Monthly plans</h1>
+      <p class="intro">A plan for each part of the household. Change a number and the bar moves at once; the plan is saved on this device.</p>
+      <div class="tile"><p class="bigline" id="planSummary"></p></div>
+      <div class="cards2" id="planList"></div>
+      <div class="tile notes">
+        <h2>How the plans were set</h2>
+        <p>Groceries and bills come from the last three months' average. Housing is the fixed rent. Leisure is capped on purpose: the family agreed £150, and the rest goes to the holiday target.</p>
+      </div>
+    </section>
+
+    <section id="panel-targets" class="pane" hidden aria-label="Savings targets">
+      <h1>Savings targets</h1>
+      <p class="intro" id="targetIntro"></p>
+      <div class="tile"><p class="bigline" id="targetSummary"></p></div>
+      <div class="cards2" id="targetList"></div>
+    </section>
+
+    <section id="panel-review" class="pane" hidden aria-label="Month in review">
+      <h1>November in review</h1>
+      <p class="intro">The month in numbers, ready to read over Sunday coffee.</p>
+      <div class="tile">
+        <h2>The headline</h2>
+        <p id="headline"></p>
+        <p id="headline2"></p>
+      </div>
+      <div class="tile">
+        <h2>Planned vs spent, by group</h2>
+        <table class="grid">
+          <thead><tr><th>Group</th><th class="r">Planned</th><th class="r">Spent</th><th class="r">Difference</th></tr></thead>
+          <tbody id="compareBody"></tbody>
+        </table>
+      </div>
+      <div class="tile notes">
+        <h2>What to do next month</h2>
+        <ul>
+          <li><b>Keep the grocery habit.</b> Four weekly shops, one list, no midweek top-ups — it kept the overspend small.</li>
+          <li><b>Fix travel.</b> The overspend came from extra car trips. Two bus days a week closes the gap.</li>
+          <li><b>Finish the boiler fund.</b> Only a little short; the leftover from this month covers it outright.</li>
+          <li><b>Hold leisure at £150.</b> It worked, and the holiday target grew this month because of it.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</div>
+
+<noscript><p class="noscript">The Monthly Pot needs JavaScript: the figures, charts and forms are all computed in your browser.</p></noscript>
+
+<script src="data.js"></script>
+<script src="charts.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
